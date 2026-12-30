@@ -1,0 +1,1097 @@
+VELOIC — COMPLETE ANDROID MUSIC PLAYER
+
+MASTER DEVELOPMENT INSTRUCTIONS FOR CLAUDE CODE
+
+Build a premium, fully functional, offline-first Android music player named VELOIC.
+
+Tagline: Feel Every Frequency.
+
+Act as a senior Android developer, UI/UX designer, software architect, and audio-engineering developer.
+
+Your goal is to inspect, improve, and complete the existing VELOIC project without unnecessarily replacing working code.
+
+---
+
+1. FIRST: INSPECT THE EXISTING PROJECT
+
+Before modifying anything:
+
+1. Inspect the complete project structure.
+2. Identify the programming language and framework.
+3. Identify the current architecture and dependencies.
+4. Inspect existing Library and Now Playing implementations.
+5. Identify existing playback functionality.
+6. Identify existing UI components and design assets.
+7. Identify missing features.
+8. Prepare a clear implementation plan.
+
+IMPORTANT:
+
+- Preserve working code.
+- Do not delete existing features unnecessarily.
+- Do not rewrite the entire project without a technical reason.
+- If migration is necessary, explain why first.
+- Do not create mockup-only functionality.
+- All buttons, controls, sliders, menus, and settings must work.
+- Build and test after each major stage.
+
+---
+
+2. APP IDENTITY
+
+Application name: VELOIC
+
+Tagline: Feel Every Frequency.
+
+Platform: Android.
+
+Design direction: DARK & CINEMATIC.
+
+VELOIC should feel:
+
+- Premium.
+- Minimal.
+- Immersive.
+- Elegant.
+- Modern.
+- Smooth.
+- Reliable.
+
+Prioritize excellent UI design and stable music playback.
+
+Avoid excessive visual effects, unnecessary gradients, excessive neon, clutter, and flashy animations.
+
+---
+
+3. BRAND COLOUR PALETTE
+
+Use the following signature colours.
+
+- Midnight Black: #090A0E
+- Graphite: #24252D
+- Violet: #A78BFA
+- Soft Silver: #D9D9E1
+- Secondary Background: #111219
+- Card Background: #181923
+- Elevated Surface: #20212C
+- Secondary Violet: #8B5CF6
+- Primary Text: #F5F3FA
+- Secondary Text: #A3A1AE
+
+Use Midnight Black and Graphite as primary surfaces.
+
+Use Violet for important controls, active states, progress indicators, and selected elements.
+
+Use Soft Silver for subtle highlights.
+
+Maintain consistent contrast and readability.
+
+---
+
+4. APPLICATION NAVIGATION
+
+The separate Now Playing screen must be removed as a navigation destination.
+
+Do not remove its functionality. Move its controls into the expandable player.
+
+The main application should have:
+
+1. Library.
+2. Playlists.
+3. Settings / Customize.
+
+Library must be the primary screen.
+
+A persistent mini-player should appear at the bottom whenever a song is active.
+
+The mini-player must remain accessible while navigating the application.
+
+---
+
+5. MUSIC LIBRARY
+
+Build a complete offline music library using local audio files.
+
+Library features
+
+- Automatically scan locally stored music.
+- Display song title.
+- Display artist.
+- Display album.
+- Display duration.
+- Display album artwork.
+- Search songs.
+- Favourite songs.
+- View favourite songs.
+- Sort songs ascending.
+- Sort songs descending.
+- List view.
+- Grid view.
+- Artwork editor.
+- Song information.
+
+Sorting options
+
+Support sorting by:
+
+- Song title.
+- Artist.
+- Album.
+- Date added.
+- Duration.
+
+Support:
+
+- Ascending.
+- Descending.
+
+List view
+
+Display:
+
+- Small artwork.
+- Song title.
+- Artist.
+- Duration.
+- Three-dot menu.
+
+Grid view
+
+Display:
+
+- Larger artwork.
+- Song title.
+- Artist.
+
+Allow switching between views without losing the current playback state.
+
+---
+
+6. SONG MANAGEMENT
+
+Every song should have a three-dot context menu.
+
+Include:
+
+- Play.
+- Add to queue.
+- Add to playlist.
+- Add to favourites.
+- Remove from favourites.
+- Rename / Edit.
+- Change artwork.
+- Delete song.
+
+Rename and edit
+
+Allow editing the displayed song title.
+
+Where supported, allow editing:
+
+- Artist.
+- Album.
+- Genre.
+- Track number.
+- Artwork.
+
+Handle Android storage permissions correctly.
+
+Delete
+
+- Always display a confirmation dialog.
+- Use Android-supported MediaStore deletion requests.
+- Do not silently delete files.
+- Handle permission denial and cancellation.
+- Update the library after successful deletion.
+- Remove deleted tracks from playlists, favourites, and queue.
+- Never delete the original file when the user only removes a song from a playlist.
+
+---
+
+7. MINI-PLAYER IN LIBRARY
+
+This is a core design requirement.
+
+Add a persistent mini-player at the bottom of the Library screen.
+
+Mini-player contents
+
+- Song artwork.
+- Song title.
+- Artist name.
+- Play/Pause.
+- Next.
+- Playback progress indicator.
+
+Interaction
+
+- Tapping the mini-player expands it into a full-screen player.
+- Tapping Play/Pause controls the active song.
+- Tapping Next skips to the next song.
+- The mini-player updates when the active song changes.
+- The mini-player must remain synchronized with the notification and lock-screen player.
+
+Do not create a separate Now Playing navigation screen.
+
+---
+
+8. EXPANDABLE FULL-SCREEN PLAYER
+
+When the user taps the mini-player, expand it into a full-screen player interface.
+
+This expanded interface contains the functionality previously assigned to Now Playing.
+
+Display
+
+- Large album artwork.
+- Song title.
+- Artist.
+- Current playback timestamp.
+- Total duration.
+- Seek bar.
+- Previous.
+- Play/Pause.
+- Next.
+- Shuffle.
+- Repeat.
+- Queue access.
+- Playback speed.
+- Crossfade access.
+- Audio Effects access.
+
+Interaction
+
+- Expand smoothly from the mini-player.
+- Collapse using a downward swipe or collapse button.
+- Maintain the active song and playback position.
+- Do not restart playback during expansion or collapse.
+- Preserve theme and customization settings.
+
+Visual design
+
+- Premium Dark & Cinematic design.
+- Large artwork.
+- Clean typography.
+- Subtle transitions.
+- Consistent Violet accents.
+- No unnecessary controls or visual clutter.
+
+---
+
+9. SEEK BAR AND TIMESTAMP CONTROL
+
+Implement a fully functional audio seek bar.
+
+The user must be able to jump to any timestamp in the current song.
+
+Requirements
+
+1. Drag the seek bar to any position.
+2. Tap the seek bar to jump to a position where supported.
+3. Display current timestamp.
+4. Display total duration.
+5. Preview the timestamp while dragging.
+6. Seek when the user releases the slider.
+7. Resume from the selected timestamp.
+8. Support seeking when paused.
+9. Support seeking when playing.
+10. Handle song changes correctly.
+
+Example:
+
+Current position: 01:25
+
+Total duration: 04:32
+
+During dragging, show the selected preview timestamp.
+
+Do not continuously issue unnecessary seek commands while the user is dragging.
+
+Use a smooth progress update during normal playback.
+
+Seek synchronization
+
+The seek position must synchronize across:
+
+- Library mini-player.
+- Expanded player.
+- Notification player.
+- Lock-screen player.
+- Supported home-screen widget.
+
+If the user seeks to 02:30 in the expanded player, every other supported player interface must reflect that position.
+
+If the user seeks using notification or lock-screen controls, the in-app position must update too.
+
+All interfaces must use the same playback timeline.
+
+---
+
+10. SHARED PLAYBACK ENGINE
+
+This is one of the most important technical requirements.
+
+Use one shared playback engine.
+
+Preferred technologies:
+
+- AndroidX Media3 ExoPlayer.
+- MediaSessionService.
+- MediaController.
+- Jetpack Compose.
+- StateFlow or equivalent reactive state management.
+
+Do not create independent players for different interfaces.
+
+All playback controls must operate on the same active playback session.
+
+Synchronize:
+
+- Current song.
+- Play/Pause.
+- Playback position.
+- Duration.
+- Seeking.
+- Playback speed.
+- Shuffle.
+- Repeat.
+- Queue.
+- Previous/Next.
+- Crossfade state.
+- Audio effects state where applicable.
+
+The Library mini-player, expanded player, notification, and lock screen must reflect the same playback state.
+
+Use the MediaSession as the shared control interface for external playback controls.
+
+---
+
+11. PLAYBACK FEATURES
+
+Implement:
+
+Shuffle
+
+Enable or disable random song playback.
+
+Consecutive playback
+
+Play songs in their displayed order.
+
+Repeat
+
+Support appropriate repeat modes, including repeat one and repeat all.
+
+Queue
+
+Allow users to:
+
+- View upcoming songs.
+- Add songs.
+- Remove songs.
+- Reorder upcoming songs.
+- Play a selected queued song.
+- Clear the queue.
+
+Playback speed
+
+Allow users to adjust playback speed.
+
+Ensure the actual playback engine changes speed.
+
+Swipe controls
+
+Allow gestures for:
+
+- Next song.
+- Previous song.
+- Collapse expanded player.
+
+Ensure gestures do not conflict with seek bar interaction.
+
+Dynamic artwork
+
+Display album artwork elegantly and animate artwork transitions subtly.
+
+---
+
+12. CROSSFADE
+
+Implement a real crossfade feature.
+
+Settings
+
+- Enable/Disable.
+- Adjustable crossfade duration.
+
+Behaviour
+
+- Smoothly transition between consecutive songs.
+- Avoid abrupt volume changes.
+- Handle short songs.
+- Handle track skipping.
+- Handle pause and resume.
+- Handle queue changes.
+- Persist user settings.
+
+Crossfade must work in the actual playback pipeline.
+
+Do not simulate crossfade using animations alone.
+
+---
+
+13. SLOW + REVERB
+
+Create an audio effects feature called:
+
+SLOW + REVERB.
+
+Access
+
+- Expanded player → Audio Effects.
+- Song three-dot menu → Slow + Reverb.
+
+Features
+
+- Enable/Disable.
+- Playback speed adjustment.
+- Pitch preservation.
+- Optional pitch shifting.
+- Reverb intensity.
+- Wet/Dry mix.
+- Reverb presets.
+- Reset effects.
+
+Reverb presets
+
+1. Small Room.
+2. Hall.
+3. Studio.
+4. Ambient.
+
+Controls
+
+Provide:
+
+- Playback speed slider.
+- Pitch preservation toggle.
+- Reverb preset selector.
+- Reverb intensity slider.
+- Wet signal control.
+- Dry signal control.
+- Reset button.
+
+Audio processing
+
+Implement effects in the actual audio processing pipeline.
+
+Requirements:
+
+- Do not create fake effect controls.
+- Avoid unnecessary latency.
+- Avoid clipping and distortion.
+- Preserve playback reliability.
+- Ensure background playback works.
+- Ensure track changes do not leave effects in an inconsistent state.
+
+Two modes
+
+MODE A: TEMPORARY PLAYBACK
+
+Apply Slow + Reverb during playback without modifying the original song.
+
+MODE B: EXPORT PROCESSED AUDIO
+
+Allow users to save a separate processed audio file.
+
+- Never overwrite the original.
+- Preserve metadata where possible.
+- Let users choose the save location.
+- Handle export failures.
+- Run processing outside the main UI thread.
+
+If the existing playback engine cannot support the required reverb processing, investigate and integrate an appropriate audio-processing solution.
+
+---
+
+14. PLAYLIST SYSTEM
+
+Build a complete playlist management system.
+
+Features
+
+- Create playlist.
+- Rename playlist.
+- Delete playlist.
+- Add songs.
+- Remove songs.
+- Play playlist.
+- Add playlist songs to queue.
+- View playlist contents.
+- Persist playlist information.
+
+Individual playlist settings
+
+Each playlist must independently store:
+
+SORT DIRECTION:
+
+- Ascending.
+- Descending.
+
+PLAYING ORDER:
+
+- Consecutive.
+- Random.
+
+VIEW:
+
+- List view.
+- Grid view.
+
+Important
+
+Changing settings in one playlist must not affect another playlist.
+
+Sorting controls visual song order.
+
+Playing order controls playback behaviour.
+
+Random playback must not permanently rearrange the stored playlist.
+
+---
+
+15. CUSTOMIZE SECTION
+
+Add a dedicated Customize section inside Settings.
+
+Allow users to change:
+
+- Theme.
+- Font.
+- Accent colour.
+- Crossfade enable/disable.
+- Crossfade duration.
+- Default song view.
+- Expanded player appearance.
+- App icon variant where supported.
+
+Persist every preference.
+
+Customization must not interrupt playback.
+
+---
+
+16. FIVE THEMES
+
+Implement five complete themes.
+
+Theme 1: Liquid Glass
+
+- Translucent surfaces.
+- Subtle background blur.
+- Layered components.
+- Glass-like controls.
+- Restrained transparency.
+
+Theme 2: Glassmorphism
+
+- Frosted glass cards.
+- Subtle transparency.
+- Soft borders.
+- Gentle shadows.
+- Readable typography.
+
+Theme 3: Default
+
+- Clean modern design.
+- Balanced surfaces.
+- Simple controls.
+- Neutral colours.
+
+Theme 4: Minimal
+
+- Reduced visual decoration.
+- Clean typography.
+- Simple layouts.
+- Minimal animations.
+
+Theme 5: Dark & Cinematic
+
+Use:
+
+- Midnight Black.
+- Graphite.
+- Violet.
+- Soft Silver.
+
+Make this the signature VELOIC theme.
+
+Theme requirements
+
+- Instant preview.
+- Instant application.
+- Persist selected theme.
+- Apply consistently across every screen.
+- Respect contrast.
+- Avoid expensive blur on devices that cannot handle it.
+- Do not interrupt music playback.
+
+---
+
+17. FONT CUSTOMIZATION
+
+Allow users to select from available bundled or supported fonts.
+
+Include:
+
+- Font preview.
+- Apply font across the app.
+- Persist selection.
+- Maintain readable typography.
+
+---
+
+18. ACCENT COLOURS
+
+Allow users to select:
+
+- Violet.
+- Blue.
+- Red.
+- Green.
+- Orange.
+- Soft Silver.
+
+Apply the selected accent consistently to interactive components.
+
+Do not make every background use the accent colour.
+
+---
+
+19. ANDROID BACKGROUND PLAYBACK
+
+Music must continue playing when:
+
+- The app is minimized.
+- The user switches applications.
+- The screen turns off.
+- The phone is locked.
+
+Implement:
+
+1. Background playback service.
+2. Notification player.
+3. Lock-screen controls.
+4. MediaSession integration.
+5. Shared playback state.
+6. Supported home-screen playback widget.
+
+Synchronization
+
+All supported playback interfaces must remain synchronized.
+
+They must share:
+
+- Current song.
+- Play/Pause state.
+- Timestamp.
+- Seek position.
+- Duration.
+- Queue.
+- Shuffle.
+- Repeat.
+- Playback speed.
+
+Do not implement separate playback engines.
+
+---
+
+20. HOME-SCREEN WIDGET
+
+Where supported, provide a VELOIC Android home-screen widget.
+
+Display:
+
+- Artwork.
+- Song title.
+- Artist.
+- Play/Pause.
+- Previous.
+- Next.
+
+Keep it connected to the same MediaSession.
+
+The widget must not create another playback engine.
+
+If the widget requires additional Android-specific implementation, explain the approach and test it separately.
+
+---
+
+21. DATA STORAGE AND PERSISTENCE
+
+Use suitable persistent storage.
+
+Suggested technologies:
+
+- Room Database.
+- DataStore Preferences.
+- MediaStore for local audio.
+
+Persist:
+
+- Playlists.
+- Playlist contents.
+- Playlist sorting.
+- Playlist playback order.
+- Playlist view mode.
+- Favourites.
+- Theme selection.
+- Font selection.
+- Accent colour.
+- Playback speed.
+- Crossfade settings.
+- Audio effect preferences.
+- Other customization settings.
+
+Do not lose user data when the app closes or restarts.
+
+---
+
+22. TECHNICAL ARCHITECTURE
+
+Preferred native Android stack, if compatible with the existing project:
+
+- Kotlin.
+- Jetpack Compose.
+- MVVM architecture.
+- AndroidX Media3 ExoPlayer.
+- MediaSessionService.
+- MediaStore.
+- Room.
+- DataStore.
+- Coil.
+- Hilt where useful.
+
+Architecture rules
+
+- Separate UI, playback, storage, and audio processing.
+- Use one shared playback engine.
+- Use reactive playback state.
+- Avoid duplicate players.
+- Handle permissions correctly.
+- Keep heavy work away from the main thread.
+- Use lifecycle-aware state collection.
+- Use compatible stable dependency versions.
+
+---
+
+23. PERFORMANCE
+
+VELOIC must remain fast and responsive.
+
+Implement:
+
+- Efficient music scanning.
+- Artwork caching.
+- Smooth scrolling.
+- Efficient database queries.
+- Stable playback.
+- Smooth player expansion and collapse.
+- Smooth seek bar updates.
+- Efficient audio processing.
+- Proper error handling.
+- Battery-conscious background execution.
+
+Do not sacrifice audio reliability for visual effects.
+
+---
+
+24. IMPLEMENTATION STAGES
+
+Implement in the following order.
+
+STAGE 1: PROJECT INSPECTION
+
+Inspect the existing project and produce a report.
+
+Identify existing features, missing features, architecture, and potential problems.
+
+Do not make destructive changes.
+
+STAGE 2: LIBRARY
+
+Implement:
+
+- Local music scanning.
+- Search.
+- Favourites.
+- Sorting.
+- List/grid views.
+- Song metadata.
+- Rename.
+- Delete.
+- Artwork editing.
+
+STAGE 3: PLAYBACK ARCHITECTURE
+
+Implement:
+
+- Shared playback engine.
+- MediaSessionService.
+- MediaController.
+- Background playback.
+- Playback state synchronization.
+
+STAGE 4: MINI-PLAYER AND EXPANDED PLAYER
+
+Implement:
+
+- Persistent mini-player.
+- Expand/collapse interaction.
+- Expanded player interface.
+- Seek bar.
+- Timestamp preview.
+- Shared seek synchronization.
+
+Remove Now Playing as a separate navigation destination.
+
+STAGE 5: PLAYBACK CONTROLS
+
+Implement:
+
+- Queue.
+- Shuffle.
+- Repeat.
+- Consecutive playback.
+- Random playback.
+- Playback speed.
+- Swipe controls.
+- Dynamic artwork.
+
+STAGE 6: PLAYLISTS
+
+Implement:
+
+- Create.
+- Rename.
+- Delete.
+- Add/remove songs.
+- Individual sorting.
+- Individual playing order.
+- Individual view settings.
+
+STAGE 7: ANDROID INTEGRATION
+
+Implement:
+
+- Notification controls.
+- Lock-screen controls.
+- Home-screen widget.
+- External playback synchronization.
+
+STAGE 8: AUDIO EFFECTS
+
+Implement:
+
+- Crossfade.
+- Slow + Reverb.
+- Playback speed.
+- Reverb presets.
+- Wet/Dry controls.
+- Optional audio export.
+
+STAGE 9: CUSTOMIZATION
+
+Implement:
+
+- Five themes.
+- Font customization.
+- Accent colours.
+- Expanded player customization.
+- App icon variants.
+
+STAGE 10: TESTING AND REFINEMENT
+
+Test:
+
+- Music scanning.
+- Search.
+- Favourites.
+- Song management.
+- Playlists.
+- Sorting.
+- Mini-player.
+- Expand/collapse.
+- Seeking.
+- Timestamp synchronization.
+- Background playback.
+- Notification controls.
+- Lock-screen controls.
+- Home-screen widget.
+- Crossfade.
+- Slow + Reverb.
+- Theme persistence.
+- Font persistence.
+- Accent colour persistence.
+
+Fix all build errors and major functional bugs before declaring completion.
+
+---
+
+25. FINAL RULES
+
+1. Do not remove existing working functionality.
+2. Do not create fake or placeholder features.
+3. Do not create a separate Now Playing navigation screen.
+4. Library must be the primary screen.
+5. Mini-player must be accessible from Library.
+6. Tapping the mini-player must expand it.
+7. Expanded player must include all playback controls.
+8. The seek bar must support arbitrary timestamps.
+9. Every player interface must share the same playback state.
+10. Use one playback engine and MediaSession.
+11. Preserve original music files.
+12. Require confirmation before deletion.
+13. Persist all settings and playlists.
+14. Make all five themes functional.
+15. Implement actual audio effects.
+16. Keep the application offline-first.
+17. Do not claim completion without testing.
+18. Explain technical limitations honestly.
+19. Build incrementally and verify each stage.
+20. Maintain the VELOIC brand identity throughout.
+
+---
+
+FINAL OBJECTIVE
+
+Deliver a complete, polished, native Android offline music player.
+
+VELOIC must include:
+
+- Premium music library.
+- Search and favourites.
+- Song rename and delete.
+- Artwork editing.
+- Persistent mini-player.
+- Expandable full-screen player.
+- Seek bar with arbitrary timestamp seeking.
+- Synchronized playback across all supported player interfaces.
+- Queue and playback controls.
+- Shuffle and repeat.
+- Consecutive and random playback.
+- Independent playlist customization.
+- Crossfade.
+- Slow + Reverb.
+- Five complete themes.
+- Font and accent customization.
+- Background playback.
+- Notification player.
+- Lock-screen controls.
+- Home-screen widget.
+
+The application must be stable, beautiful, responsive, and genuinely functional.
+
+VELOIC — FEEL EVERY FREQUENCY.
+
+---
+
+# 26. REFERENCE IMPLEMENTATION: ANDROID FOLDER PICKING AND LOCAL AUDIO FETCHING (FROM LUXE)
+
+Use this section as the implementation reference when building VELOIC's own local music fetcher. The details below are extracted from the supplied LUXE repository ZIP (MainActivity.java, android-folder-picker.js, app.js, and luxe-features.js). Adapt names and architecture to VELOIC; do not copy LUXE branding.
+
+## A. Folder selection on Android
+
+1. The WebView UI calls the JavaScript bridge method `window.LuxeAndroid.pickMusicFolder()`.
+2. Android opens the system Storage Access Framework folder picker using:
+   `Intent.ACTION_OPEN_DOCUMENT_TREE`.
+3. The intent requests read/write and persistable/prefix URI grants:
+   `FLAG_GRANT_READ_URI_PERMISSION`, `FLAG_GRANT_WRITE_URI_PERMISSION`,
+   `FLAG_GRANT_PERSISTABLE_URI_PERMISSION`, and `FLAG_GRANT_PREFIX_URI_PERMISSION`.
+4. Receive the selected tree URI in `onActivityResult`. Extract the returned grant flags and call:
+   `ContentResolver.takePersistableUriPermission(treeUri, grantFlags)`.
+   Ensure a READ grant is present. Persist the tree URI string in app `SharedPreferences` (LUXE uses key `music_tree_uri`).
+5. On later app launches, read the saved URI from preferences. Check `getPersistedUriPermissions()` for a matching URI with read permission. If valid, scan it directly without showing the picker. If invalid/revoked, tell the user to choose the folder again.
+6. Provide explicit rescan and forget-folder actions. Forgetting increments/cancels the scan generation, releases persisted URI permission where possible, clears the stored URI and the in-memory audio URI map, then notifies the UI.
+
+## B. Enumerate the selected folder (LUXE behavior)
+
+LUXE lists direct children of the selected folder, not recursively nested subfolders:
+
+- Build children URI with `DocumentsContract.buildChildDocumentsUriUsingTree(treeUri, DocumentsContract.getTreeDocumentId(treeUri))`.
+- Query via `ContentResolver.query(...)` using document ID, display name, MIME type, size, and last-modified columns.
+- Filter to audio entries. Accept a MIME type beginning with `audio/`, or filename extensions:
+  `.mp3`, `.m4a`, `.flac`, `.wav`, `.aac`, `.ogg`, `.opus`, `.webm`, `.oga`.
+- For each match, build the file/tree URI with `DocumentsContract.buildDocumentUriUsingTree(treeUri, documentId)`.
+- Sort query results by display name ascending.
+- Run scanning on a single background executor rather than the UI thread. LUXE uses a scan-generation counter so stale scans can be ignored.
+
+## C. Build a song object for the UI
+
+For every audio entry LUXE sends a JSON song object containing:
+
+- `id`: the document URI string (stable identity for that selected file).
+- `name`: display filename.
+- `mime`: content MIME type.
+- `size`: file size.
+- `lastModified`: modified timestamp.
+- `url`: a virtual WebView URL in the form `https://luxe.local/audio/<SHA-256-token>`.
+- `title`: filename-derived title.
+- `artist`: filename-derived artist.
+- `album`: initially `Local Music`.
+- `artwork`: cached artwork URL, or JSON null if not available yet.
+
+Filename parsing removes the extension. If the filename contains `" - "`, LUXE treats the left side as artist and the right side as title; otherwise title is the whole basename and artist is `Unknown Artist`. Native metadata can later override title/artist/album when a metadata refresh is performed.
+
+## D. Let the WebView stream the original audio without copying it
+
+LUXE does not copy music files into app storage or upload them:
+
+1. Keep a map from the SHA-256 token of each document URI to the original content URI.
+2. When the WebView requests `https://luxe.local/audio/<token>`, `WebViewClient.shouldInterceptRequest` recognizes the host/path.
+3. Resolve token to original URI and open the stream using `ContentResolver.openInputStream(uri)`.
+4. Return a `WebResourceResponse` with the resolver's MIME type (fallback `audio/mpeg`) and that stream.
+5. The HTML audio element plays this virtual URL. Keep the token map alive for the active library and rebuild it whenever rescanning.
+
+The virtual host is a routing mechanism inside the WebView, not a public network server. For VELOIC, use its own distinct host and token map. Confirm your playback implementation supports seeking/range behavior; the inspected LUXE code returns a simple stream response and does not demonstrate explicit HTTP byte-range handling.
+
+## E. Artwork and embedded metadata
+
+- LUXE initially sends the song list quickly with filename-derived fields and cached artwork, then enriches in the background.
+- It uses `MediaMetadataRetriever.setDataSource(context, contentUri)` to read embedded metadata and `getEmbeddedPicture()` to retrieve cover art.
+- Artwork is decoded, resized so the longest edge is at most 500 px, compressed to JPEG at quality 82, and cached in app internal files under `luxe_artwork`, using the URI's SHA-256 token as filename.
+- The app exposes cached artwork through a second virtual route: `https://luxe.local/artwork/<token>`, intercepted by the WebView and served as JPEG.
+- After extraction, native code sends callbacks to update artwork and metadata in the UI. Metadata extraction is background work, not performed on the UI thread.
+- The inspected scan initially prioritizes fast filename listing and progressively extracts artwork. A metadata refresh can extract title, artist, and album from the embedded tags.
+
+## F. JavaScript bridge contract and event flow
+
+LUXE's `android-folder-picker.js` defines a `window.LUXEAndroid` helper wrapper around the native `window.LuxeAndroid` object:
+
+- `pickFolder()` → native `pickMusicFolder()`.
+- `rescan()` → native `rescanMusicFolder()`.
+- `forgetFolder()` → native `forgetMusicFolder()`.
+- `onFolderSelected(json)` parses the payload and dispatches a `luxe:native-library` CustomEvent.
+- Error, folder-cleared, artwork-updated, metadata-updated, and status callbacks are also provided.
+- The native bridge exposes these methods using `@JavascriptInterface`.
+- The feature layer wraps `onFolderSelected` to apply saved title/artist overrides and push playback configuration before passing data to the original handler.
+
+In VELOIC, implement a matching event contract or adapt it to your app's state-management pattern. Ensure the library consumer actually listens to the dispatched event and replaces/refreshes its song collection.
+
+## G. Implementation checklist for VELOIC
+
+- [ ] Android SAF folder picker opens from the UI button.
+- [ ] Read permission is persisted, not merely granted for the current activity.
+- [ ] Saved folder restores automatically on next launch.
+- [ ] Scan only the intended folder scope (LUXE scans direct children only).
+- [ ] Audio filtering covers MIME types and the extensions listed above.
+- [ ] Scan runs off the main thread and handles stale scans/errors.
+- [ ] Each song has a stable URI-based ID and an audio stream URL.
+- [ ] Original audio is streamed through ContentResolver, not copied.
+- [ ] WebView intercepts audio URLs and opens the matching content URI.
+- [ ] Artwork and metadata enrich asynchronously and update the UI.
+- [ ] Rescan and forget-folder behavior are implemented.
+- [ ] Test playback, pause, seek, next/previous, app restart, and revoked permission on an Android device.
+
+REFERENCE LIMITATION: This describes the inspected LUXE implementation. The supplied VELOIC text specifies MediaStore as a preferred library source, but it does not currently define this SAF/WebView bridge workflow. Treat this section as a proposed reusable approach, not as code already present in VELOIC.
